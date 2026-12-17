@@ -204,10 +204,11 @@ foreach (BarcodeSignature code in found)
 }
 ```
 
-`EncodeType.TypeName` names the symbology that was detected, and `Text` is the decoded content
-including the check digit the library added. An archive or receiving system needs both values.
-The content alone is not enough, because the right digits encoded as the wrong symbology are
-still rejected at the far end.
+`EncodeType.TypeName` names the symbology that was detected, and `Text` is the data as it was
+passed in. For EAN-13, UPC-A and ITF-14 that means without the check digit: the library computes
+it and prints it in the readable line under the bars, but the search gives back the digits you
+supplied. An archive or receiving system needs both values, because the right digits encoded as
+the wrong symbology are still rejected at the far end.
 
 I would run this reader over one document from every batch rather than treating it as a test
 step. It is the only part of the job that reports what a scanner will see, and the defects it
